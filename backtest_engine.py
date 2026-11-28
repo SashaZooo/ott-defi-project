@@ -228,7 +228,7 @@ def run_backtest(
         win_loss_ratio = len(wins) / max(len(losses), 1)
         avg_win = float(wins["net_pnl"].mean()) if not wins.empty else 0.0
         avg_loss = float(losses["net_pnl"].mean()) if not losses.empty else 0.0
-        avg_hold = float(tr_df["holding_periods"].mean())
+        avg_hold = float(tr_df["holding_periods"].mean() / 4.0)
     else:
         win_rate = win_loss_ratio = avg_win = avg_loss = avg_hold = 0.0
 

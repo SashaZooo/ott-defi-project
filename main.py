@@ -33,7 +33,7 @@ def main():
             "ADF p-val": round(pm["adf_pvalue"], 4),
             "Coint": "Yes" if pm["cointegrated"] else "No",
             "OU Theta": round(pm["theta_ou"], 4),
-            "Half-Life ( obs)": round(pm["half_life_hrs"], 2),
+            "Half-Life (h)": round(pm["half_life_hrs"], 2),
             "AMM Fee (%)": round(pm["swap_fee"] * 100, 2)
         })
     coint_table = pd.DataFrame(coint_rows)

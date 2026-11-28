@@ -1,4 +1,4 @@
-Pair,Universe,Corr,ADF p-val,Coint,OU Theta,Half-Life ( obs),AMM Fee (%)
+Pair,Universe,Corr,ADF p-val,Coint,OU Theta,Half-Life (h),AMM Fee (%)
 USDT_USDC,Stablecoins,0.1608,0.0,Yes,2.0379,0.5,0.01
 DAI_USDC,Stablecoins,-0.0088,0.0,Yes,0.8083,0.5,0.01
 wstETH_WETH,LST,1.0,0.0,Yes,1.1131,0.5,0.01

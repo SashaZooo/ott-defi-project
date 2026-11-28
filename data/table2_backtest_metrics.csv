@@ -1,5 +1,5 @@
 Scenario,Annualized Return (%),Annualized Volatility (%),Sharpe Ratio,Max Drawdown (%),Total Trades,Win Rate (%),Win/Loss Ratio,Avg Win ($),Avg Loss ($),Avg Holding (hrs),Swap Fees Paid ($),Slippage Cost ($),Gas Cost ($)
-"OTT DeFi (lambda=0.5, Frictions ON)",40.97,2.75,13.43,0.17,261,63.6,1.75,64.36,-22.99,1.93,927.06,378.13,698.41
-"OTT DeFi (lambda=1.0, Frictions ON)",27.92,2.23,10.75,0.09,263,63.12,1.71,42.9,-14.31,1.92,560.92,227.54,703.77
-"OTT DeFi (lambda=2.0, Frictions ON)",15.95,1.56,7.67,0.04,263,59.32,1.46,24.5,-7.86,1.92,286.56,66.1,703.77
-"OTT Ideal (lambda=1.0, Frictions OFF)",34.85,2.25,13.7,0.08,263,73.0,2.7,42.5,-13.16,1.92,0.0,0.0,0.0
+"OTT DeFi (lambda=0.5, Frictions ON)",40.97,2.75,13.43,0.17,261,63.6,1.75,64.36,-22.99,0.48,927.06,378.13,698.41
+"OTT DeFi (lambda=1.0, Frictions ON)",27.92,2.23,10.75,0.09,263,63.12,1.71,42.9,-14.31,0.48,560.92,227.54,703.77
+"OTT DeFi (lambda=2.0, Frictions ON)",15.95,1.56,7.67,0.04,263,59.32,1.46,24.5,-7.86,0.48,286.56,66.1,703.77
+"OTT Ideal (lambda=1.0, Frictions OFF)",34.85,2.25,13.7,0.08,263,73.0,2.7,42.5,-13.16,0.48,0.0,0.0,0.0

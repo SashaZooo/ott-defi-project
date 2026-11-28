@@ -25,8 +25,8 @@ class TestOTTDeFiPipeline(unittest.TestCase):
         cls.formation_end_idx = int(len(cls.df) * FORMATION_RATIO)
         cls.analysis = analyze_and_build_signals(cls.df, cls.formation_end_idx)
 
-    def test_1_data_integrity_and_hourly_sampling(self):
-        """Vérifie la structure OHLC/Close, l'absence de NaN et la fréquence horaire (1h)."""
+    def test_1_data_integrity_and_15m_sampling(self):
+        """Vérifie la structure OHLC/Close, l'absence de NaN et la fréquence 15 minutes (15m)."""
         self.assertGreater(len(self.df), 8000)
         self.assertFalse(self.df.isna().any().any(), "Le dataset ne doit contenir aucun NaN.")
         expected_tokens = {"USDC", "USDT", "DAI", "WETH", "wstETH", "UNI", "AAVE"}
