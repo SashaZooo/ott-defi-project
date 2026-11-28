@@ -25,7 +25,7 @@ def fit_ornstein_uhlenbeck(spread_series: np.ndarray) -> dict:
     else:
         theta = -np.log(max(1.0 + slope, 1e-4))
 
-    half_life = np.clip(np.log(2.0) / theta, 2.0, 240.0)
+    half_life = np.clip(np.log(2.0) / theta, 2.0, 960.0)
     residuals = ds - (intercept + slope * s_prev)
     sigma_ou = np.std(residuals)
 
@@ -78,13 +78,14 @@ def analyze_and_build_signals(df: pd.DataFrame, formation_end_idx: int) -> dict:
                 _, pvalue, _ = coint(formation_log[leg1], formation_log[leg2], trend="c")
 
         ou_params = fit_ornstein_uhlenbeck(form_spread)
-        mr_hours = ou_params["half_life"]
+        mr_periods = ou_params["half_life"]
+        mr_hours = mr_periods / 4.0
 
-        expected_spread_profit = ou_params["sigma_ou"] * np.sqrt(mr_hours)
-        cov_2x2 = returns_formation[[leg1, leg2]].cov().to_numpy() * mr_hours
+        expected_spread_profit = ou_params["sigma_ou"] * np.sqrt(mr_periods)
+        cov_2x2 = returns_formation[[leg1, leg2]].cov().to_numpy() * mr_periods
 
-        ewma_mean = full_spread.ewm(span=EWMA_SPAN, min_periods=24).mean()
-        ewma_std = full_spread.ewm(span=EWMA_SPAN, min_periods=24).std()
+        ewma_mean = full_spread.ewm(span=EWMA_SPAN, min_periods=96).mean()
+        ewma_std = full_spread.ewm(span=EWMA_SPAN, min_periods=96).std()
         dynamic_zscore = ((full_spread - ewma_mean) / ewma_std).fillna(0.0)
 
         spreads_df[pair_name] = full_spread

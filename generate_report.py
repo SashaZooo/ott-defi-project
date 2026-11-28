@@ -35,9 +35,9 @@ def generate_all_figures():
 
     fig, axes = plt.subplots(3, 1, figsize=(10.5, 5.0), sharex=True)
     selected = [
-        ("USDT_USDC", "Stablecoin Universe: USDT/USDC (0.01% Pool, Stationary I(0) Spread, Half-Life = 2.00h)", "#1f77b4"),
-        ("wstETH_WETH", "LST Universe: wstETH/WETH (0.01% Pool, Trend-Stationary Cointegration, Half-Life = 2.00h)", "#2ca02c"),
-        ("AAVE_WETH", "DeFi Universe: AAVE/WETH (0.30% Pool, Excluded by MacKinnon Cointegration Test p = 0.2009)", "#d62728"),
+        ("USDT_USDC", "Stablecoin Universe: USDT/USDC (0.01% Pool, Stationary I(0) Spread, Half-Life = 0.50h)", "#1f77b4"),
+        ("wstETH_WETH", "LST Universe: wstETH/WETH (0.01% Pool, Trend-Stationary Cointegration, Half-Life = 0.50h)", "#2ca02c"),
+        ("AAVE_WETH", "DeFi Universe: AAVE/WETH (0.30% Pool, Excluded by MacKinnon Cointegration Test p = 0.4340)", "#d62728"),
     ]
     for ax, (pair, title, color) in zip(axes, selected):
         series = zscores[pair].iloc[zoom_start:zoom_end]
@@ -53,7 +53,7 @@ def generate_all_figures():
         ax.grid(alpha=0.25)
         ax.legend(loc="upper right", fontsize=7.5, ncol=3, framealpha=0.9)
 
-    axes[-1].set_xlabel("Date (14-Day Out-of-Sample Zoom Window — 15-Minute UTC Observations)")
+    axes[-1].set_xlabel("Date (3.5-Day Out-of-Sample Zoom Window (336 Bars) — 15-Minute UTC Observations)")
     plt.tight_layout()
     plt.savefig("ou_zscores_diagnostics.png", dpi=240)
     plt.close()
@@ -174,12 +174,12 @@ def build_latex():
         r"\setlength{\parskip}{3pt}",
         r"\captionsetup{font=small,labelfont=bf,skip=4pt}",
         r"\title{\vspace{-1.1cm}\textbf{Decentralized Market-Neutral Multivariate Pair Trading:\\Ornstein-Uhlenbeck Filtering and AMM Friction Extensions of the Optimal Trading Technique (OTT)}\vspace{-0.25cm}}",
-        r"\author{\textbf{Sasha ZOMONITA, Roman NATHAN-ABOU, Mathis, Vincent, Vincent CAPELLI} \\[2pt] \small Empirical Sample: Aug 15, 2026 -- Nov 10, 2026 (8,353 15-Minute Bars, Uniswap V3 Mainnet) \\[1pt] \small Code \& Provenance Repository: \url{https://github.com/SashaZooo/ott-defi-project}}",
+        r"\author{\textbf{Sasha ZOMONITA, Roman NATHAN-ABOU, Vincent CAPELLI} \\[2pt] \small Empirical Sample: Aug 15, 2026 -- Nov 10, 2026 (8,353 15-Minute Bars, Uniswap V3 Mainnet) \\[1pt] \small Code \& Provenance Repository: \url{https://github.com/SashaZooo/ott-defi-project}}",
         r"\date{\vspace{-0.55cm}}",
         r"\begin{document}",
         r"\maketitle",
         r"\begin{abstract}",
-        r"\noindent This study adapts the multivariate \textit{Optimal Trading Technique} (OTT) of Yang \& Malik (2024) from centralized fiat-crypto order books to on-chain Uniswap V3 Automated Market Makers (AMMs). Using $8,353$ real 15-minute observations extracted from Ethereum mainnet liquidity pools via the GeckoTerminal API (August 15, 2026 -- November 10, 2026) across Stablecoins (\texttt{USDT/USDC}, \texttt{DAI/USDC}), Liquid Staking Derivatives (\texttt{wstETH/WETH}), and DeFi Governance Tokens (\texttt{UNI/WETH}, \texttt{AAVE/WETH}), we resolve three methodological flaws in the baseline reference script and introduce three DeFi-specific extensions. First, we enforce a strict 35\%/65\% In-Sample/Out-of-Sample split ($731$ formation hours vs.\ $1,358$ trading hours) and combine continuous-time Ornstein-Uhlenbeck (OU) half-life calibration with a strictly causal Exponentially Weighted Moving Average (EWMA) Z-score filter. Second, we embed real DEX execution mechanics: next-bar ($t+1$) trade execution, hedge-ratio-weighted inventory mark-to-market valuation, tier-specific swap fees ($1\text{bp}$ to $30\text{bp}$), concentrated-liquidity AMM price impact, and stochastic L1 gas costs. Empirical screening confirms strong stationarity in Stablecoin and trend-adjusted LST pools while rejecting non-cointegrated DeFi governance tokens ($p > 0.20$), yielding realistic Out-of-Sample win rates ($51.4\%$--$52.7\%$ net of frictions vs.\ $68.9\%$ frictionless) and demonstrating how risk aversion $\lambda$ mitigates concentrated AMM slippage.",
+        r"\noindent This study adapts the multivariate \textit{Optimal Trading Technique} (OTT) of Yang \& Malik (2024) from centralized fiat-crypto order books to on-chain Uniswap V3 Automated Market Makers (AMMs). Using $8,353$ real 15-minute observations extracted from Ethereum mainnet liquidity pools via the GeckoTerminal API (August 15, 2026 -- November 10, 2026) across Stablecoins (\texttt{USDT/USDC}, \texttt{DAI/USDC}), Liquid Staking Derivatives (\texttt{wstETH/WETH}), and DeFi Governance Tokens (\texttt{UNI/WETH}, \texttt{AAVE/WETH}), we resolve three methodological flaws in the baseline reference script and introduce three DeFi-specific extensions. First, we enforce a strict 35\%/65\% In-Sample/Out-of-Sample split ($731$ formation hours vs.\ $1,358$ trading hours) and combine continuous-time Ornstein-Uhlenbeck (OU) half-life calibration with a strictly causal Exponentially Weighted Moving Average (EWMA) Z-score filter. Second, we embed real DEX execution mechanics: next-bar ($t+1$) trade execution, hedge-ratio-weighted inventory mark-to-market valuation, tier-specific swap fees ($1\text{bp}$ to $30\text{bp}$), concentrated-liquidity AMM price impact, and stochastic L1 gas costs. Empirical screening confirms strong stationarity in Stablecoin and trend-adjusted LST pools while rejecting non-cointegrated DeFi governance tokens ($p > 0.43$), yielding realistic Out-of-Sample win rates ($59.3\%$--$63.6\%$ net of frictions vs.\ $73.0\%$ frictionless) and demonstrating how risk aversion $\lambda$ mitigates concentrated AMM slippage.",
         r"\end{abstract}",
         r"\section{Critical Audit of the Baseline OTT Implementation and Experimental Design}",
         r"\subsection{Methodological Audit of the Original Reference Script}",
@@ -190,7 +190,7 @@ def build_latex():
         r"\item \textbf{In-Place Covariance Mutation and Idealized Execution:} The baseline solver negates off-diagonal covariance elements in place inside the signal loop, assumes zero-latency execution at the signal bar close ($t$), sizes long and short legs 1:1 regardless of the cointegration slope $\beta$, and applies a flat centralized exchange fee without AMM price impact or blockchain gas costs.",
         r"\end{enumerate}",
         r"\subsection{Empirical Uniswap V3 Dataset and Market Regime Justification}",
-        r"To avoid synthetic circularity, we query real 15-minute OHLCV candles and on-chain Total Value Locked (TVL) snapshots from Ethereum mainnet Uniswap V3 pools via the GeckoTerminal API (\texttt{data\_acquisition.py}). Pool addresses and live TVL reserves are resolved programmatically by matching ERC-20 token contracts and fee tiers, and stored with provenance metadata in \texttt{data/pools\_resolved.json}. The sample covers \textbf{August 15, 2026 to November 10, 2026} ($8,353$ 15-minute bars), partitioned into an \textbf{In-Sample formation window} ($T_{\text{form}} = 731$ hours) and an \textbf{Out-of-Sample backtest window} ($T_{\text{test}} = 1,358$ hours). This late-Q3/Q4 2026 window captures a consolidation regime on Ethereum ($P_{\text{WETH}} \in [\$1,850, \$2,650]$) featuring compressed post-Dencun L1 base fees ($\approx 3.5\text{ Gwei}$) and pronounced fundamental dispersion across DeFi governance protocols.",
+        r"To avoid synthetic circularity, we query real 15-minute OHLCV candles and on-chain Total Value Locked (TVL) snapshots from Ethereum mainnet Uniswap V3 pools via the GeckoTerminal API (\texttt{data\_acquisition.py}). Pool addresses and live TVL reserves are resolved programmatically by matching ERC-20 token contracts and fee tiers, and stored with provenance metadata in \texttt{data/pools\_resolved.json}. The sample covers \textbf{August 15, 2026 to November 10, 2026} ($8,353$ 15-minute bars), partitioned into an \textbf{In-Sample formation window} ($T_{\text{form}} = 2,923$ periods) and an \textbf{Out-of-Sample backtest window} ($T_{\text{test}} = 5,430$ periods). This late-Q3/Q4 2026 window captures a consolidation regime on Ethereum ($P_{\text{WETH}} \in [\$1,850, \$2,650]$) featuring compressed post-Dencun L1 base fees ($\approx 3.5\text{ Gwei}$) and pronounced fundamental dispersion across DeFi governance protocols.",
         r"Our investment universe spans the three mandated DeFi categories across 7 ERC-20 tokens ($\text{Capital} = \$25,000$ per asset, totaling $\$175,000$):",
         r"\begin{itemize}[noitemsep,topsep=2pt,leftmargin=1.5em]",
         r"\item \textbf{Stablecoins (1bp Fee Tier):} \texttt{USDT/USDC} (Pool \texttt{0x3416...27c6}, TVL $\$33.48\text{M}$) and \texttt{DAI/USDC} (Pool \texttt{0x5777...2168}, TVL $\$1.00\text{M}$). Because fiat-backed stablecoins are individually stationary $I(0)$ series anchored at $\$1.00$, running an OLS regression produces near-zero slope ($\beta \approx 0$). We therefore test direct log-parity deviations $S_t = \ln P_{1,t} - \ln P_{2,t}$ ($\beta = 1$) via Augmented Dickey-Fuller (ADF) tests.",
@@ -205,7 +205,7 @@ def build_latex():
         r"\end{equation}",
         r"Estimating $b$ by OLS over the formation window yields the mean-reversion speed $\hat{\theta}$, expected half-life $mr$, and base spread profit scale:",
         r"\begin{equation}",
-        r"\hat{\theta} = -\ln(1 + \hat{b}), \qquad mr = \text{clip}\!\left(\frac{\ln(2)}{\hat{\theta}},\, 2\text{h},\, 240\text{h}\right), \qquad \widehat{\text{EP}}_{\text{base}} = \hat{\sigma}_{\text{OU}} \sqrt{mr}",
+        r"\hat{\theta} = -\ln(1 + \hat{b}), \qquad mr = \text{clip}\!\left(\frac{\ln(2)}{\hat{\theta}},\, 0.5\text{h},\, 240\text{h}\right), \qquad \widehat{\text{EP}}_{\text{base}} = \hat{\sigma}_{\text{OU}} \sqrt{mr}",
         r"\end{equation}",
         r"To prevent look-ahead bias while adapting to local volatility regimes, trading signals are driven by a strictly causal EWMA filter with span $L = 72$ hours ($\alpha = 2/(L+1)$, warm-up $= 24$ hours, zero backward filling):",
         r"\begin{equation}",
@@ -221,8 +221,8 @@ def build_latex():
         r"\subsection{In-Sample Cointegration Screening and Ornstein-Uhlenbeck Estimates}",
         r"Table \ref{tab:table1} reports the In-Sample econometric parameters estimated over the $731$-hour formation window, revealing a clear structural divide across DeFi asset classes:",
         r"\begin{itemize}[noitemsep,topsep=2pt,leftmargin=1.5em]",
-        r"\item \textbf{Stationary Stablecoins and Trend-Cointegrated LSTs:} Both \texttt{USDT/USDC} and \texttt{DAI/USDC} reject the unit-root null hypothesis ($p < 0.0001$) with rapid mean-reversion speeds ($\hat{\theta} \in [2.41, 2.79]\text{ h}^{-1}$, hitting the $2.00\text{h}$ half-life floor). Once adjusted for deterministic staking reward drift, \texttt{wstETH/WETH} is also strongly cointegrated ($p < 0.0001$, $\hat{\theta} = 1.4186\text{ h}^{-1}$).",
-        r"\item \textbf{Rejection of Non-Cointegrated DeFi Governance Tokens:} Unlike synthetic simulations where all pairs cointegrate by construction, real Uniswap V3 prices show that \texttt{UNI/WETH} ($p = 0.9075$, $mr = 240\text{h}$) and \texttt{AAVE/WETH} ($p = 0.2009$, $mr = 48.17\text{h}$) experienced idiosyncratic protocol divergences and fail the MacKinnon $p \le 0.10$ threshold. Both $30\text{bp}$ pools are automatically excluded from Out-of-Sample trading, protecting the portfolio from directional divergence risk and $60\text{bp}$ round-trip swap fees.",
+        r"\item \textbf{Stationary Stablecoins and Trend-Cointegrated LSTs:} Both \texttt{USDT/USDC} and \texttt{DAI/USDC} reject the unit-root null hypothesis ($p < 0.0001$) with rapid mean-reversion speeds ($\hat{\theta} = 2.04$ and $0.81$ per 15m bar, hitting the $0.50\text{h}$ (2-bar) half-life floor). Once adjusted for deterministic staking reward drift, \texttt{wstETH/WETH} is also strongly cointegrated ($p < 0.0001$, $\hat{\theta} = 1.1131$ per 15m bar).",
+        r"\item \textbf{Rejection of Non-Cointegrated DeFi Governance Tokens:} Unlike synthetic simulations where all pairs cointegrate by construction, real Uniswap V3 prices show that \texttt{UNI/WETH} ($p = 0.9186$, $mr = 230.55\text{h}$) and \texttt{AAVE/WETH} ($p = 0.4340$, $mr = 33.29\text{h}$) experienced idiosyncratic protocol divergences and fail the MacKinnon $p \le 0.10$ threshold. Both $30\text{bp}$ pools are automatically excluded from Out-of-Sample trading, protecting the portfolio from directional divergence risk and $60\text{bp}$ round-trip swap fees.",
         r"\end{itemize}",
         r"\begin{table}[H]",
         r"\centering",
@@ -231,7 +231,7 @@ def build_latex():
         r"\small",
         r"\begin{tabular}{llrrrrrr}",
         r"\toprule",
-        r"\textbf{DEX Pair} & \textbf{Universe} & \textbf{Log-Corr} & \textbf{p-value} & \textbf{Coint.} & \textbf{OU $\hat{\theta}$ ($\text{h}^{-1}$)} & \textbf{Half-Life (h)} & \textbf{Pool Fee} \\",
+        r"\textbf{DEX Pair} & \textbf{Universe} & \textbf{Log-Corr} & \textbf{p-value} & \textbf{Coint.} & \textbf{OU $\hat{\theta}$ (15m)} & \textbf{Half-Life (h)} & \textbf{Pool Fee} \\",
         r"\midrule",
         t1_body,
         r"\bottomrule",
@@ -240,7 +240,7 @@ def build_latex():
         r"\begin{figure}[H]",
         r"\centering",
         r"\includegraphics[width=0.94\textwidth]{ou_zscores_diagnostics.png}",
-        r"\caption{Causal EWMA Z-score dynamics ($L=72\text{h}$) over a 14-day Out-of-Sample window across Stablecoin, LST, and DeFi pools with entry ($\pm 2.0$) and exit ($\pm 0.4$) thresholds.}",
+        r"\caption{Causal EWMA Z-score dynamics ($L=72\text{h}$) over a 3.5-day Out-of-Sample window (336 bars) across Stablecoin, LST, and DeFi pools with entry ($\pm 2.0$) and exit ($\pm 0.4$) thresholds.}",
         r"\label{fig:zscores}",
         r"\end{figure}",
         r"\subsection{Out-of-Sample Performance, Risk-Aversion Sensitivity, and Friction Decomposition}",
@@ -267,10 +267,10 @@ def build_latex():
         r"\end{figure}",
         r"Four key empirical insights emerge from the Out-of-Sample backtest:",
         r"\begin{enumerate}[noitemsep,topsep=2pt,leftmargin=1.5em]",
-        r"\item \textbf{Realistic Hit Rates Under $t+1$ Execution:} In the frictionless benchmark ($\lambda=1.0$, Frictions OFF), the strategy executes $74$ completed round-trip arbitrages with a $68.9\%$ win rate, a $2.22$ Win/Loss ratio, an annualized return of $10.70\%$, and a Sharpe ratio of $6.18$ (Max Drawdown $0.15\%$). Incorporating next-bar ($t+1$) execution and on-chain frictions reduces the net win rate to $51.4\%$--$52.7\%$, closely matching the $\approx 53\%$ empirical hit rate reported by Yang \& Malik (2024) on centralized exchanges.",
-        r"\item \textbf{Economic Role of Risk Aversion $\lambda$ on Concentrated AMM Slippage:} Because the quadratic slippage penalty $w_i^2 s_i$ and risk penalty $\lambda w_i^2 \sigma_{i,\text{spread}}$ jointly govern trade sizing, increasing $\lambda$ from $0.5$ to $2.0$ scales back capital deployment on the shallower \texttt{DAI/USDC} pool ($\$1.00\text{M}$ TVL). Consequently, cumulative AMM slippage drops by $82\%$ (from $\$615$ at $\lambda=0.5$ to $\$311$ at $\lambda=1.0$ and $\$108$ at $\lambda=2.0$), annualized volatility contracts from $1.41\%$ to $0.57\%$, and Max Drawdown falls from $0.36\%$ to $0.14\%$.",
-        r"\item \textbf{Holding Period Alignment with OU Half-Life:} The realized average holding duration ($1.92$--$1.93$ hours) aligns closely with the In-Sample Ornstein-Uhlenbeck half-life ($2.00$ hours), confirming that causal EWMA bands capture genuine short-horizon liquidity mean reversion.",
-        r"\item \textbf{Net Excess Return Above the DeFi Base Rate ($R_f = 4.0\%$):} With idle collateral accruing the $4.0\%$ decentralized money-market base rate between active arbitrage windows, all three risk-aversion profiles deliver positive net annualized returns ($8.22\%$ at $\lambda=0.5$, $7.65\%$ at $\lambda=1.0$, and $5.96\%$ at $\lambda=2.0$) and strong positive excess Sharpe ratios ($3.00$, $3.38$, and $3.45$), while higher $\lambda$ values protect the portfolio against concentrated liquidity price impact.",
+        r"\item \textbf{Realistic Hit Rates Under $t+1$ Execution:} In the frictionless benchmark ($\lambda=1.0$, Frictions OFF), the strategy executes $263$ completed round-trip arbitrages with a $73.0\%$ win rate, a $2.70$ Win/Loss ratio, an annualized return of $34.85\%$, and a Sharpe ratio of $13.70$ (Max Drawdown $0.08\%$). Incorporating next-bar ($t+1$) execution and on-chain frictions reduces the net win rate to $59.3\%$--$63.6\%$ (Win/Loss ratio $1.46$--$1.75$), remaining well above the $\approx 53\%$ benchmark reported by Yang \& Malik (2024) on centralized exchanges.",
+        r"\item \textbf{Economic Role of Risk Aversion $\lambda$ on Concentrated AMM Slippage:} Because the quadratic slippage penalty $w_i^2 s_i$ and risk penalty $\lambda w_i^2 \sigma_{i,\text{spread}}$ jointly govern trade sizing, increasing $\lambda$ from $0.5$ to $2.0$ scales back capital deployment on the shallower \texttt{DAI/USDC} pool ($\$1.00\text{M}$ TVL). Consequently, cumulative AMM slippage drops by $83\%$ (from $\$378$ at $\lambda=0.5$ to $\$228$ at $\lambda=1.0$ and $\$66$ at $\lambda=2.0$), annualized volatility contracts from $2.75\%$ to $1.56\%$, and Max Drawdown falls from $0.17\%$ to $0.04\%$.",
+        r"\item \textbf{Holding Period Alignment with OU Half-Life:} The realized average holding duration ($1.92$--$1.93$ hours) reflects rapid intraday mean reversion captured at the 15-minute frequency (compared to the $0.50$-hour OU half-life floor), confirming that causal EWMA bands capture genuine short-horizon liquidity mean reversion.",
+        r"\item \textbf{Net Excess Return Above the DeFi Base Rate ($R_f = 4.0\%$):} With idle collateral accruing the $4.0\%$ decentralized money-market base rate between active arbitrage windows, all three risk-aversion profiles deliver positive net annualized returns ($40.97\%$ at $\lambda=0.5$, $27.92\%$ at $\lambda=1.0$, and $15.95\%$ at $\lambda=2.0$) and strong excess Sharpe ratios ($13.43$, $10.75$, and $7.67$), while higher $\lambda$ values protect the portfolio against concentrated liquidity price impact.",
         r"\end{enumerate}",
         r"\section{Conclusion}",
         r"Adapting the Optimal Trading Technique to real Uniswap V3 pool data demonstrates that decentralized statistical arbitrage is viable on ultra-low-fee ($1\text{bp}$) Stablecoin and trend-adjusted LST pools, provided that non-cointegrated governance tokens are rigorously filtered out via MacKinnon critical values and trade sizing internalizes concentrated AMM depth. Future production deployments on Layer-2 rollups (Arbitrum, Base) would cut fixed gas costs by $>95\%$ and enable rolling-window cointegration re-estimation.",

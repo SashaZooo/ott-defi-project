@@ -105,7 +105,7 @@ def run_backtest(
                     "universe": pm["universe"],
                     "open_date": dates[pos["open_idx"]],
                     "close_date": dates[t],
-                    "holding_hrs": t - pos["open_idx"],
+                    "holding_periods": t - pos["open_idx"],
                     "gross_pnl": gross_pnl,
                     "net_pnl": net_pnl,
                 })
@@ -202,7 +202,7 @@ def run_backtest(
         if t == start_idx:
             accrued_base_yield = 0.0
         else:
-            accrued_base_yield += total_initial_capital * idle_fraction * (RISK_FREE_RATE / 8760.0)
+            accrued_base_yield += total_initial_capital * idle_fraction * (RISK_FREE_RATE / 35040.0)
 
         portfolio_history.append({
             "Date": dates[t],
@@ -214,9 +214,9 @@ def run_backtest(
 
     n_hours = max(len(eq_df), 1)
     total_return = (eq_df["Equity"].iloc[-1] / total_initial_capital) - 1.0
-    ann_ret = ((1.0 + total_return) ** (8760.0 / n_hours)) - 1.0
-    hourly_ret = eq_df["Equity"].pct_change().dropna()
-    vol = float(hourly_ret.std() * np.sqrt(8760.0)) if len(hourly_ret) > 1 else 0.0
+    ann_ret = ((1.0 + total_return) ** (35040.0 / n_hours)) - 1.0
+    period_ret = eq_df["Equity"].pct_change().dropna()
+    vol = float(period_ret.std() * np.sqrt(35040.0)) if len(period_ret) > 1 else 0.0
     sharpe = (ann_ret - RISK_FREE_RATE) / vol if vol > 1e-6 else 0.0
     running_max = eq_df["Equity"].cummax()
     max_dd = float(abs(((eq_df["Equity"] - running_max) / running_max).min()))
@@ -228,7 +228,7 @@ def run_backtest(
         win_loss_ratio = len(wins) / max(len(losses), 1)
         avg_win = float(wins["net_pnl"].mean()) if not wins.empty else 0.0
         avg_loss = float(losses["net_pnl"].mean()) if not losses.empty else 0.0
-        avg_hold = float(tr_df["holding_hrs"].mean())
+        avg_hold = float(tr_df["holding_periods"].mean())
     else:
         win_rate = win_loss_ratio = avg_win = avg_loss = avg_hold = 0.0
 

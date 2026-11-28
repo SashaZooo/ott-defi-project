@@ -27,21 +27,21 @@ class TestOTTDeFiPipeline(unittest.TestCase):
 
     def test_1_data_integrity_and_hourly_sampling(self):
         """Vérifie la structure OHLC/Close, l'absence de NaN et la fréquence horaire (1h)."""
-        self.assertGreater(len(self.df), 2000)
+        self.assertGreater(len(self.df), 8000)
         self.assertFalse(self.df.isna().any().any(), "Le dataset ne doit contenir aucun NaN.")
         expected_tokens = {"USDC", "USDT", "DAI", "WETH", "wstETH", "UNI", "AAVE"}
         self.assertTrue(expected_tokens.issubset(set(self.df.columns)))
         for token in expected_tokens:
             self.assertTrue((self.df[token] > 0).all())
         time_diffs = self.df["Date"].diff().dropna()
-        self.assertTrue((time_diffs == pd.Timedelta(hours=1)).all())
+        self.assertTrue((time_diffs == pd.Timedelta(minutes=15)).all())
 
     def test_2_ornstein_uhlenbeck_calibration(self):
         """Vérifie que l'estimateur Ornstein-Uhlenbeck extrait un theta > 0 et une demi-vie cohérente."""
         np.random.seed(42)
-        s = np.zeros(2000)
+        s = np.zeros(8000)
         true_theta = 0.10
-        for t in range(1, 2000):
+        for t in range(1, 8000):
             s[t] = s[t - 1] * (1.0 - true_theta) + np.random.normal(0, 0.002)
         ou = fit_ornstein_uhlenbeck(s)
         self.assertGreater(ou["theta"], 0.0)

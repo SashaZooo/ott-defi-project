@@ -1,10 +1,10 @@
 {
-  "resolved_at": "2026-11-15T17:04:58.272769+00:00",
+  "resolved_at": "2026-11-16T09:37:54.144464+00:00",
   "pools": {
     "USDT_USDC": {
       "address": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
       "name": "USDC / USDT 0.01%",
-      "reserve_in_usd": 33478011.3711,
+      "reserve_in_usd": 33466692.8289,
       "leg1": "USDT",
       "leg2": "USDC",
       "fee_pct": 0.01
@@ -12,7 +12,7 @@
     "DAI_USDC": {
       "address": "0x5777d92f208679db4b9778590fa3cab3ac9e2168",
       "name": "DAI / USDC 0.01%",
-      "reserve_in_usd": 999642.2982,
+      "reserve_in_usd": 1003772.0941,
       "leg1": "DAI",
       "leg2": "USDC",
       "fee_pct": 0.01
@@ -20,7 +20,7 @@
     "wstETH_WETH": {
       "address": "0x109830a1aaad605bbf02a9dfa7b0b92ec2fb7daa",
       "name": "wstETH / WETH 0.01%",
-      "reserve_in_usd": 3678082.0727,
+      "reserve_in_usd": 3749883.7949,
       "leg1": "wstETH",
       "leg2": "WETH",
       "fee_pct": 0.01
@@ -28,7 +28,7 @@
     "UNI_WETH": {
       "address": "0x1d42064fc4beb5f8aaf85f4617ae8b3b5b8bd801",
       "name": "UNI / WETH 0.3%",
-      "reserve_in_usd": 11528406.3254,
+      "reserve_in_usd": 11390874.6505,
       "leg1": "UNI",
       "leg2": "WETH",
       "fee_pct": 0.3
@@ -36,7 +36,7 @@
     "AAVE_WETH": {
       "address": "0x5ab53ee1d50eef2c1dd3d5402789cd27bb52c1bb",
       "name": "AAVE / WETH 0.3%",
-      "reserve_in_usd": 5530571.2531,
+      "reserve_in_usd": 5590230.0509,
       "leg1": "AAVE",
       "leg2": "WETH",
       "fee_pct": 0.3

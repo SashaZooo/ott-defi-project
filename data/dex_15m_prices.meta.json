@@ -1,8 +1,9 @@
 {
   "source": "GeckoTerminal",
+  "timeframe": "15m",
   "network": "eth",
   "start": "2026-08-15",
   "end": "2026-11-10",
-  "fetched_at": "2026-11-15T17:09:12.021942+00:00",
-  "rows": 2089
+  "fetched_at": "2026-11-16T09:53:57.220449+00:00",
+  "rows": 8353
 }

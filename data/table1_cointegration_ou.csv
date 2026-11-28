@@ -1,6 +1,6 @@
-Pair,Universe,Corr,ADF p-val,Coint,OU Theta,Half-Life (h),AMM Fee (%)
-USDT_USDC,Stablecoins,0.1262,0.0,Yes,2.4149,2.0,0.01
-DAI_USDC,Stablecoins,-0.0337,0.0,Yes,2.7947,2.0,0.01
-wstETH_WETH,LST,1.0,0.0,Yes,1.4186,2.0,0.01
-UNI_WETH,DeFi,0.7575,0.9075,No,0.0022,240.0,0.3
-AAVE_WETH,DeFi,0.9394,0.2009,No,0.0144,48.17,0.3
+Pair,Universe,Corr,ADF p-val,Coint,OU Theta,Half-Life ( obs),AMM Fee (%)
+USDT_USDC,Stablecoins,0.1608,0.0,Yes,2.0379,0.5,0.01
+DAI_USDC,Stablecoins,-0.0088,0.0,Yes,0.8083,0.5,0.01
+wstETH_WETH,LST,1.0,0.0,Yes,1.1131,0.5,0.01
+UNI_WETH,DeFi,0.7573,0.9186,No,0.0008,230.55,0.3
+AAVE_WETH,DeFi,0.9395,0.434,No,0.0052,33.29,0.3

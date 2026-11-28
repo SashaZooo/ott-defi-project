@@ -1,11 +1,11 @@
 """
-Configuration centrale du projet OTT - Extension DeFi (Données Réelles Uniswap V3).
+Configuration centrale du projet OTT - Extension DeFi (Données Réelles Uniswap V3 - 15 minutes).
 """
 
-# 1. Fenêtre temporelle réelle (88 jours / ~2 089 heures, fréquence 1 heure)
+# 1. Fenêtre temporelle réelle (fréquence 15 minutes : ~8 353 périodes)
 START_DATE = "2026-08-15"
 END_DATE = "2026-11-10"
-TIMEFRAME = "1h"
+TIMEFRAME = "15m"
 FORMATION_RATIO = 0.35  # 35% In-Sample (Formation), 65% Out-of-Sample (Backtest)
 
 # 2. Source de données : GeckoTerminal (agrégateur DEX), réseau Ethereum mainnet
@@ -21,7 +21,6 @@ TOKENS = {
     "AAVE":   "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
 }
 
-# 5 paires couvrant les 3 univers exigés par l'énoncé (Section 2.A)
 DEX_PAIRS = {
     "USDT_USDC": {
         "universe": "Stablecoins", "leg1": "USDT", "leg2": "USDC",
@@ -45,8 +44,8 @@ DEX_PAIRS = {
     },
 }
 
-# 3. Paramètres de modélisation et signaux (Extension OU + EWMA)
-EWMA_SPAN = 72
+# 3. Paramètres de modélisation et signaux (Extension OU + EWMA en 15m : 72h = 288 périodes)
+EWMA_SPAN = 288
 OPEN_THRESHOLD = 2.0
 CLOSE_THRESHOLD = 0.4
 ADF_PVALUE_MAX = 0.10

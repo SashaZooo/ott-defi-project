@@ -8,7 +8,7 @@ import pandas as pd
 
 def generate_synthetic_dex_data(start_date="2026-08-15", end_date="2026-11-10", seed=42) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
-    dates = pd.date_range(start=start_date, end=end_date, freq="1h")
+    dates = pd.date_range(start=start_date, end=end_date, freq="15min")
     n = len(dates)
     t = np.arange(n, dtype=float)
     weth = 2000.0 * np.exp(np.cumsum(rng.normal(0.00003, 0.0065, n)))

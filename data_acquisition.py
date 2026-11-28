@@ -1,5 +1,5 @@
 """
-Module 1 : Acquisition de données historiques DEX réelles (GeckoTerminal, Uniswap V3, 1h).
+Module 1 : Acquisition de données historiques DEX réelles (GeckoTerminal, Uniswap V3, 15 minutes).
 """
 
 import json
@@ -17,8 +17,8 @@ BASE_URL = "https://api.geckoterminal.com/api/v2"
 HEADERS = {"Accept": "application/json;version=20230302"}
 REQUEST_PAUSE_S = 2.2
 MAX_RETRIES = 5
-MAX_FFILL_HOURS = 12       # Sur DEX, absence de swap = prix on-chain inchangé
-MAX_MISSING_FRAC = 0.05    # Seuil maximal de trous après ffill de 12h
+MAX_FFILL_PERIODS = 48     # 48 périodes de 15m = 12h max sans swap
+MAX_MISSING_FRAC = 0.05
 DATA_DIR = "data"
 POOLS_JSON = os.path.join(DATA_DIR, "pools_resolved.json")
 
@@ -87,12 +87,12 @@ def apply_resolved_pools(path: str = POOLS_JSON) -> None:
             DEX_PAIRS[pair]["gecko_pool"] = info["address"]
 
 
-def fetch_token_hourly(pool: str, token_addr: str, start_ts: int, end_ts: int) -> pd.Series:
-    rows, before = {}, end_ts + 3600
+def fetch_token_15m(pool: str, token_addr: str, start_ts: int, end_ts: int) -> pd.Series:
+    rows, before = {}, end_ts + 900
     while True:
         payload = _get(
-            f"/networks/{GECKO_NETWORK}/pools/{pool}/ohlcv/hour",
-            {"aggregate": 1, "limit": 1000, "before_timestamp": before,
+            f"/networks/{GECKO_NETWORK}/pools/{pool}/ohlcv/minute",
+            {"aggregate": 15, "limit": 1000, "before_timestamp": before,
              "currency": "usd", "token": token_addr},
         )
         batch = payload["data"]["attributes"]["ohlcv_list"]
@@ -117,40 +117,41 @@ def build_dataset(resolved: dict) -> pd.DataFrame:
     for pair, info in resolved.items():
         source.setdefault(info["leg2"], info["address"])
 
-    grid = pd.date_range(START_DATE, END_DATE, freq="1h")
+    grid = pd.date_range(START_DATE, END_DATE, freq="15min")
     cols = {}
     for token, pool in source.items():
-        print(f"[Data] Téléchargement {token} (pool {pool[:10]}...)")
-        s = fetch_token_hourly(pool, TOKENS[token], start_ts, end_ts)
+        print(f"[Data] Téléchargement 15m {token} (pool {pool[:10]}...)")
+        s = fetch_token_15m(pool, TOKENS[token], start_ts, end_ts)
         if s.empty:
             raise RuntimeError(f"{token} : aucune donnée reçue")
         raw_obs = len(s)
-        s = s.reindex(grid).ffill(limit=MAX_FFILL_HOURS)
+        s = s.reindex(grid).ffill(limit=MAX_FFILL_PERIODS)
         missing = s.isna().mean()
-        print(f"[Data]   {token}: {raw_obs} bougies brutes, {missing:.2%} de trous après ffill, "
+        print(f"[Data]   {token}: {raw_obs} bougies 15m brutes, {missing:.2%} de trous après ffill, "
               f"début {s.first_valid_index()}")
         if missing > MAX_MISSING_FRAC:
-            raise RuntimeError(f"{token} : {missing:.1%} d'heures manquantes (> {MAX_MISSING_FRAC:.0%}).")
+            raise RuntimeError(f"{token} : {missing:.1%} de périodes manquantes (> {MAX_MISSING_FRAC:.0%}).")
         cols[token] = s.ffill().bfill()
     df = pd.DataFrame(cols)
     df.insert(0, "Date", grid)
     return df.reset_index(drop=True)
 
 
-def load_or_fetch_data(csv_path: str = os.path.join(DATA_DIR, "dex_hourly_prices.csv")) -> pd.DataFrame:
+def load_or_fetch_data(csv_path: str = os.path.join(DATA_DIR, "dex_15m_prices.csv")) -> pd.DataFrame:
     meta_path = csv_path.replace(".csv", ".meta.json")
     if os.path.exists(csv_path) and os.path.exists(meta_path) and os.path.exists(POOLS_JSON):
         apply_resolved_pools()
         return pd.read_csv(csv_path, parse_dates=["Date"])
 
     os.makedirs(DATA_DIR, exist_ok=True)
-    print("[Data] Extraction des données réelles via GeckoTerminal...")
+    print("[Data] Extraction des données réelles 15m via GeckoTerminal...")
     resolved = resolve_pools()
     df = build_dataset(resolved)
     df.to_csv(csv_path, index=False)
     with open(meta_path, "w") as f:
-        json.dump({"source": "GeckoTerminal", "network": GECKO_NETWORK, "start": START_DATE,
-                   "end": END_DATE, "fetched_at": datetime.now(timezone.utc).isoformat(),
+        json.dump({"source": "GeckoTerminal", "timeframe": "15m", "network": GECKO_NETWORK,
+                   "start": START_DATE, "end": END_DATE,
+                   "fetched_at": datetime.now(timezone.utc).isoformat(),
                    "rows": len(df)}, f, indent=2)
     apply_resolved_pools()
     print(f"[Data] Sauvegardé : '{csv_path}' ({len(df)} lignes).")

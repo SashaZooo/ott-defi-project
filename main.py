@@ -18,9 +18,9 @@ def main():
     # 1. Chargement des données
     df = load_or_fetch_data()
     formation_end_idx = int(len(df) * FORMATION_RATIO)
-    print(f"Période totale     : {df['Date'].iloc[0]} -> {df['Date'].iloc[-1]} ({len(df)}h)")
-    print(f"Période Formation  : {formation_end_idx} heures (In-Sample)")
-    print(f"Période Backtest   : {len(df) - formation_end_idx} heures (Out-of-Sample)\n")
+    print(f"Période totale     : {df['Date'].iloc[0]} -> {df['Date'].iloc[-1]} ({len(df)} obs)")
+    print(f"Période Formation  : {formation_end_idx} périodes (In-Sample)")
+    print(f"Période Backtest   : {len(df) - formation_end_idx} périodes (Out-of-Sample)\n")
 
     # 2. Cointégration, Ornstein-Uhlenbeck et Signaux EWMA
     analysis = analyze_and_build_signals(df, formation_end_idx)
@@ -33,7 +33,7 @@ def main():
             "ADF p-val": round(pm["adf_pvalue"], 4),
             "Coint": "Yes" if pm["cointegrated"] else "No",
             "OU Theta": round(pm["theta_ou"], 4),
-            "Half-Life (h)": round(pm["half_life_hrs"], 2),
+            "Half-Life ( obs)": round(pm["half_life_hrs"], 2),
             "AMM Fee (%)": round(pm["swap_fee"] * 100, 2)
         })
     coint_table = pd.DataFrame(coint_rows)
